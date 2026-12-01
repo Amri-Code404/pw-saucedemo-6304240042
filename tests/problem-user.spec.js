@@ -6,10 +6,14 @@ test.describe("Pengujian problem_user", () => {
   // Pengujian sorting harga dari termurah
   for (const username of users) {
     test(`${username} - sorting harga termurah`, async ({
-      page,
       loginPage,
       inventoryPage,
     }) => {
+      test.fail(
+        username === "problem_user",
+        "problem_user tidak mengurutkan harga dengan benar",
+      );
+
       await loginPage.goto();
       await loginPage.login(username, PASSWORD);
 
@@ -32,6 +36,11 @@ test.describe("Pengujian problem_user", () => {
       cartPage,
       checkoutPage,
     }) => {
+      test.fail(
+        username === "problem_user",
+        "problem_user mengalami masalah pengisian Last Name",
+      );
+
       await loginPage.goto();
       await loginPage.login(username, PASSWORD);
 
@@ -47,10 +56,6 @@ test.describe("Pengujian problem_user", () => {
         lastName: "Santoso",
         postalCode: "28711",
       });
-
-      console.log("First Name:", await checkoutPage.firstName.inputValue());
-      console.log("Last Name:", await checkoutPage.lastName.inputValue());
-      console.log("Postal Code:", await checkoutPage.postalCode.inputValue());
 
       await expect(page).toHaveURL(/checkout-step-two\.html/);
     });
