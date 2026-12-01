@@ -48,6 +48,10 @@ test.describe("Pengujian problem_user", () => {
         postalCode: "28711",
       });
 
+      console.log("First Name:", await checkoutPage.firstName.inputValue());
+      console.log("Last Name:", await checkoutPage.lastName.inputValue());
+      console.log("Postal Code:", await checkoutPage.postalCode.inputValue());
+
       await expect(page).toHaveURL(/checkout-step-two\.html/);
     });
   }
