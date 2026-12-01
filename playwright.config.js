@@ -4,6 +4,7 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
+  timeout: 3000,
   forbidOnly: !!process.env.CI, // gagal di CI jika ada test.only tertinggal
   retries: process.env.CI ? 2 : 0, // retry hanya di CI
   workers: process.env.CI ? 1 : undefined,
